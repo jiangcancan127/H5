@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>这口酸甜，陪你长大 · 娃哈哈 AD 钙奶</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap">
+<style>
+:root{
+  --red:#E60012; --red-d:#B8000E; --red-soft:#FFE3E6; --red-line:#FFC2C8;
+  --cream:#FFF7F3; --cream2:#FFFFFF; --yell:#FFE9B8; --pink:#FFD6D9;
+  --ink:#2B1E1E; --ink2:#7A6A6A; --gold:#F2A93B;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#F6D9D2;
+  font-family:"Noto Sans SC","PingFang SC",system-ui,sans-serif;color:var(--ink)}
+body{display:flex;justify-content:center;align-items:flex-start}
+#app{position:relative;width:100%;max-width:430px;height:100vh;height:100dvh;overflow:hidden;
+  background:linear-gradient(180deg,#FFF7F3 0%,#FFF0EC 100%);touch-action:pan-x pan-y}
+#app:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
+  background-image:radial-gradient(rgba(230,0,18,.10) 2.2px,transparent 2.2px);background-size:26px 26px}
+.deck{position:absolute;left:0;top:0;width:100%;height:100%;overflow:hidden}
+.page{position:absolute;left:0;top:0;width:100%;height:100vh;height:100dvh;display:none;flex-direction:column;overflow:hidden;padding:0 24px}
+.page.active{display:flex;visibility:visible;pointer-events:auto}
+.page>*{position:relative;z-index:2}
+
+/* 顶部 */
+.top{position:absolute;top:18px;left:24px;right:24px;display:flex;justify-content:space-between;
+  align-items:center;z-index:5}
+.top .brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:13px;letter-spacing:1px;color:var(--red)}
+.top .brand .dot{width:9px;height:9px;border-radius:50%;background:var(--red)}
+.top .no{font-size:12px;font-weight:700;color:var(--ink2);background:#fff;border:1px solid var(--red-soft);
+  border-radius:999px;padding:5px 12px;letter-spacing:1px}
+
+/* 标题 */
+.eyebrow{display:inline-block;background:var(--red-soft);color:var(--red);font-size:11px;font-weight:700;
+  letter-spacing:3px;border-radius:999px;padding:6px 14px;margin-bottom:12px}
+.h2{font-weight:900;font-size:28px;letter-spacing:1px;color:var(--ink);line-height:1.3}
+.h2sub{font-size:13px;color:var(--ink2);margin-top:8px;letter-spacing:.5px}
+
+/* 按钮 */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:700;letter-spacing:2px;
+  font-size:16px;padding:15px 36px;border-radius:999px;border:none;cursor:pointer;transition:.2s}
+.btn:active{transform:scale(.96)}
+.btn.solid{background:var(--red);color:#fff;box-shadow:0 10px 22px rgba(230,0,18,.30)}
+.btn.solid:active{background:var(--red-d)}
+.btn.ghost{background:#fff;color:var(--red);border:1.5px solid var(--red-line)}
+.btn:disabled{background:#F2D6D8;color:#fff;box-shadow:none;cursor:not-allowed}
+.back{position:absolute;z-index:8;right:22px;bottom:24px;width:52px;height:52px;border-radius:50%;
+  border:1.5px solid var(--red-line);background:#fff;color:var(--red);font-size:20px;display:grid;place-items:center;cursor:pointer}
+.music{position:absolute;z-index:8;left:22px;bottom:24px;width:46px;height:46px;border-radius:50%;
+  border:1.5px solid var(--red-soft);background:#fff;color:var(--red);display:grid;place-items:center;font-size:18px;cursor:pointer}
+
+/* 通用卡片 */
+.card{background:#fff;border:1px solid var(--red-soft);border-radius:22px;box-shadow:0 8px 22px rgba(190,60,60,.10)}
+
+/* ===== P0 封面 ===== */
+.p0{padding:0}
+.p0 .art{position:absolute;left:0;right:0;bottom:0;height:60%;z-index:1;
+  background:url(assets/cover.jpg) center bottom/cover no-repeat;
+  -webkit-mask-image:linear-gradient(to bottom,transparent,#000 24%);mask-image:linear-gradient(to bottom,transparent,#000 24%);
+  animation:floatY 4.5s ease-in-out infinite}
+.p0 .head{position:absolute;top:12%;left:30px;right:30px;z-index:3;text-align:center;animation:fadeUp .8s ease both}
+.p0 .head .badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.9);color:var(--red);
+  font-size:12px;font-weight:700;letter-spacing:2px;border-radius:999px;padding:7px 16px;margin-bottom:16px;animation:twinkle 2.4s ease-in-out infinite}
+.p0 .head h1{font-weight:900;font-size:42px;letter-spacing:2px;line-height:1.2;color:var(--ink)}
+.p0 .head p{margin-top:12px;font-size:15px;color:var(--ink2);letter-spacing:1px}
+.p0 .foot{position:absolute;z-index:4;left:0;right:0;bottom:8%;display:flex;flex-direction:column;align-items:center;gap:14px;animation:fadeUp .8s ease .25s both}
+.p0 .foot .btn{animation:pulse 2.2s ease-in-out infinite}
+.p0 .foot small{font-size:12px;color:var(--ink2);letter-spacing:2px}
+
+/* ===== P1 产品档案 ===== */
+.p1{padding-top:72px}
+.deck-list{display:flex;flex-direction:column;gap:12px;margin-top:16px}
+.pc{position:relative;display:flex;gap:13px;align-items:center;padding:13px 15px;cursor:pointer;border:1.5px solid var(--red-line);border-radius:18px;background:#fff;transition:transform .2s,box-shadow .2s,border-color .2s,background .2s;animation:fadeUp .6s ease both}
+.deck-list .pc:nth-child(2){animation-delay:.12s}
+.deck-list .pc:nth-child(3){animation-delay:.24s}
+.pc:hover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(190,60,60,.14)}
+.pc.on{border-color:var(--red);background:var(--red-soft);box-shadow:0 12px 26px rgba(230,0,18,.22);transform:translateY(-2px) scale(1.02)}
+.pc.bounce{animation:cardBounce .35s ease}
+.pc .ic{flex:none;width:50px;height:50px;border-radius:15px;background:var(--red-soft);display:grid;place-items:center;font-size:24px;transition:transform .25s,background .25s}
+.pc.on .ic{animation:iconPop .4s ease;background:#fff}
+.pc.on h3{color:var(--red)}
+.pc .tick{position:absolute;top:9px;right:11px;width:20px;height:20px;border-radius:50%;background:var(--red);color:#fff;font-size:12px;display:grid;place-items:center;transform:scale(0);transition:transform .2s ease}
+.pc.on .tick{transform:scale(1)}
+.pc h3{font-size:16px;font-weight:700}
+.pc p{font-size:12px;color:var(--ink2);margin-top:3px;line-height:1.6}
+.p1 .picsnap{display:none}
+.p-next{margin-top:14px;text-align:center}
+.p2-next{position:absolute;right:24px;bottom:56px;z-index:7;padding:12px 22px;font-size:14px}
+
+/* ===== P2 长卷 ===== */
+.p2{padding:0}
+.rail{position:absolute;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;
+  -webkit-overflow-scrolling:touch;scrollbar-width:none;touch-action:pan-x}
+.slide{position:relative;flex:0 0 100%;height:100%;scroll-snap-align:start;overflow:hidden}
+.slide .ph{position:absolute;inset:0;background-size:cover;background-position:center}
+.slide .grad{position:absolute;inset:0;background:linear-gradient(to top,rgba(80,20,22,.88) 0%,rgba(80,20,22,.55) 28%,transparent 70%)}
+.slide .cap{position:absolute;left:28px;right:28px;bottom:110px;color:#fff}
+.slide .cap .no{font-size:11px;font-weight:700;letter-spacing:6px;color:#FFD9D0}
+.slide .cap h3{margin:10px 0 8px;font-size:26px;font-weight:900;letter-spacing:2px}
+.slide .cap p{margin:0;font-size:13px;line-height:1.9;opacity:.95;max-width:80%}
+.slide .stamp{position:absolute;right:28px;bottom:124px;width:56px;height:56px;border-radius:50%;border:1.5px solid rgba(255,255,255,.85);
+  display:grid;place-items:center;font-size:11px;font-weight:700;letter-spacing:1px;color:#fff;background:rgba(255,255,255,.1);cursor:pointer;text-align:center;line-height:1.3}
+.slide .stamp.done{background:var(--red);border-color:var(--red)}
+.p2 .dots{position:absolute;z-index:5;left:0;right:0;bottom:72px;display:flex;justify-content:center;gap:7px}
+.p2 .dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.5)}
+.p2 .dots i.on{width:22px;border-radius:4px;background:#fff}
+.p2 .hint{position:absolute;z-index:5;left:0;right:0;bottom:42px;text-align:center;font-size:11px;letter-spacing:3px;color:rgba(255,255,255,.85)}
+.rail-nav{position:absolute;z-index:6;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.12);color:#fff;cursor:pointer;font-size:18px}
+#rlPrev{left:14px}#rlNext{right:14px}
+
+/* ===== P3 问答 ===== */
+.p3{padding-top:76px}
+.qbox{margin-top:18px;background:#fff;border:1px solid var(--red-soft);border-radius:22px;padding:22px 20px 18px;box-shadow:0 8px 22px rgba(190,60,60,.10)}
+.qbox .qno{font-size:11px;font-weight:700;letter-spacing:3px;color:var(--red)}
+.qbox h3{margin:8px 0 16px;font-size:18px;line-height:1.7;font-weight:700}
+.opt{display:flex;align-items:center;gap:11px;padding:13px 14px;border:1.5px solid var(--red-soft);border-radius:16px;
+  margin-bottom:10px;font-size:14px;cursor:pointer;background:#fff;transition:.2s}
+.opt:active{transform:scale(.98)}
+.opt b{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--red-line);display:grid;place-items:center;
+  font-size:11px;font-weight:700;color:var(--red)}
+.opt.ok{background:var(--red-soft);border-color:var(--red)}
+.opt.ok b{background:var(--red);color:#fff;border-color:var(--red)}
+.opt.no{background:#F6E7E7;border-color:#E7B9B9}
+.opt.no b{background:#B88;color:#fff;border-color:#B88}
+.qa-foot{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-bottom:86px}
+.seals{display:flex;gap:8px}
+.seals span{width:28px;height:28px;border:1.5px solid var(--red-line);border-radius:10px;display:grid;place-items:center;
+  font-size:11px;color:var(--red-line);font-weight:700}
+.seals span.got{background:var(--red);border-color:var(--red);color:#fff}
+.qa-tip{font-size:11.5px;color:var(--ink2)}
+
+/* ===== P4 拼图 ===== */
+.p4{padding-top:64px;align-items:center}
+.p4 .head{width:100%;display:flex;justify-content:space-between;align-items:flex-end}
+.p4 .head h2{margin:0;font-size:24px;font-weight:900}
+.p4 .score{font-size:12px;color:var(--ink2)}
+.p4 .score b{font-size:22px;color:var(--red);margin-left:6px}
+.board{position:relative;width:312px;height:312px;margin-top:16px;border:2px solid var(--red-soft);border-radius:18px;background:#fff;
+  overflow:hidden;box-shadow:0 10px 24px rgba(120,60,60,.16)}
+.board .ghost{position:absolute;inset:0;background:url(assets/poster.jpg) center/100% 100% no-repeat;opacity:.25}
+.board .slot{position:absolute;width:104px;height:104px;border:1px dashed rgba(230,0,18,.22)}
+.board .slot.hot{background:var(--red-soft)}
+.tray{margin-top:14px;position:relative;width:100%;display:flex;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;
+  touch-action:pan-x;padding:2px 0 6px;gap:8px}
+.tray::-webkit-scrollbar{display:none}
+.pc2{flex:0 0 104px;width:104px;height:104px;border-radius:10px;background-image:url(assets/poster.jpg);
+  background-repeat:no-repeat;background-size:312px 312px;box-shadow:0 3px 8px rgba(120,60,60,.3);cursor:grab;touch-action:none}
+.pc2.done{box-shadow:none;border-radius:0;pointer-events:none}
+.pc2.pick{opacity:.3}
+.p4 .tip{margin:10px 0 0;font-size:11.5px;color:var(--ink2)}
+
+/* ===== P5 翻卡 ===== */
+.p5{padding-top:76px}
+.grid4{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:26px}
+.fcard{height:170px;perspective:1000px;cursor:pointer}
+.fcard .inner{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.fcard.on .inner{transform:rotateY(180deg)}
+.fcard .face{position:absolute;left:0;top:0;width:100%;height:100%;border-radius:20px;backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:14px;text-align:center;box-sizing:border-box}
+.fcard .front{background:var(--red);color:#fff;font-size:30px;box-shadow:0 8px 20px rgba(230,0,18,.22)}
+.fcard .back{background:#fff;border:1px solid var(--red-soft);transform:rotateY(180deg)}
+.fcard .ficon{display:block;font-size:34px;line-height:1}
+.fcard .ftext{display:block;width:100%;font-size:13.5px;font-weight:700;color:var(--ink);line-height:1.55;letter-spacing:.5px;text-align:center}
+
+/* ===== P7 测试 ===== */
+.p7{padding-top:76px}
+
+/* ===== P8 海报 ===== */
+.p8{padding-top:60px;align-items:center}
+.poster{width:440px;max-width:100%;background:#fff;border-radius:26px;overflow:hidden;box-shadow:0 18px 40px rgba(150,40,40,.18)}
+.poster img{width:100%;height:270px;object-fit:cover}
+.poster .pinfo{padding:16px 20px;text-align:center}
+.poster .ptag{display:inline-block;background:var(--red-soft);color:var(--red);border-radius:999px;padding:8px 18px;font-weight:700;font-size:18px}
+.poster .pval{margin-top:12px;font-size:15px;color:var(--ink2)}
+.poster .pslogan{margin-top:10px;font-size:16px;font-weight:700;letter-spacing:1px}
+.p8 .acts{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:14px;margin-bottom:64px}
+
+/* ===== P9 集章册 ===== */
+.p9{padding-top:76px;align-items:center}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px;width:100%;margin-top:26px}
+.cell{height:150;border:1.5px dashed var(--red-line);border-radius:20px;background:#fff;display:grid;place-items:center;text-align:center}
+.cell b{font-size:17px;letter-spacing:1px;color:var(--ink2);font-weight:700}
+.cell small{display:block;margin-top:6px;font-size:11px;color:var(--ink2)}
+.cell.got{border-style:solid;border-color:var(--red);background:var(--red-soft)}
+.cell.got b{color:var(--red)}
+#note{margin-top:20px;font-size:12.5px;color:var(--ink2);text-align:center}
+.p9 .acts{margin-top:22px;display:flex;flex-direction:column;gap:12px;align-items:center}
+
+/* ===== P9 进度条 ===== */
+.progress{width:100%;height:12px;background:var(--red-soft);border-radius:999px;overflow:hidden;margin-top:20px}
+.pbar{height:100%;width:0;background:linear-gradient(90deg,var(--red),var(--gold));border-radius:999px;transition:width .5s}
+.pct{margin-top:8px;font-size:12.5px;font-weight:700;color:var(--red);letter-spacing:1px}
+
+/* ===== P8 酸甜摇瓶 ===== */
+.pshake{padding-top:76px;align-items:center;text-align:center}
+.pshake .h2sub{margin-top:8px}
+.shake-stage{position:relative;width:100%;height:270px;margin-top:18px;display:grid;place-items:center}
+.bottle{width:150px;height:190px;border-radius:36px;background:url(assets/product.jpg) center/cover no-repeat;cursor:pointer;filter:drop-shadow(0 12px 20px rgba(230,0,18,.25));transition:transform .2s}
+.bottle.shake{animation:shake .5s}
+@keyframes shake{0%,100%{transform:rotate(0)}20%{transform:rotate(-12deg) translateY(-6px)}40%{transform:rotate(10deg)}60%{transform:rotate(-8deg)}80%{transform:rotate(6deg)}}
+.bub{position:absolute;bottom:70px;font-size:22px;animation:floatUp 1.1s ease-out forwards;pointer-events:none}
+@keyframes floatUp{0%{opacity:0;transform:translateY(0) scale(.6)}20%{opacity:1}100%{opacity:0;transform:translateY(-180px) scale(1.1)}}
+@keyframes fadeUp{0%{opacity:0;transform:translateY(18px)}100%{opacity:1;transform:translateY(0)}}
+@keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+@keyframes twinkle{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.72;transform:scale(.97)}}
+@keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes kenburns{0%{transform:scale(1)}100%{transform:scale(1.08)}}
+@keyframes iconPop{0%{transform:scale(.6)}60%{transform:scale(1.18)}100%{transform:scale(1)}}
+@keyframes cardBounce{0%{transform:scale(1)}45%{transform:scale(1.05)}100%{transform:scale(1.02)}}
+.shake-tip{margin-top:12px;font-size:13px;color:var(--ink2)}
+.pshake .p-next{margin-top:16px}
+
+/* ===== P10 尾页 ===== */
+.p10{padding:0;align-items:center;justify-content:center;text-align:center;gap:16px}
+.end-bg{position:absolute;inset:0;background:url(assets/end.jpg) center 40%/cover no-repeat;opacity:.16;z-index:0;animation:kenburns 9s ease-in-out infinite alternate}
+.end-wrap{position:relative;z-index:2;width:100%;display:flex;flex-direction:column;align-items:center;gap:16px;padding:0 24px}
+.end-badge{display:inline-flex;align-items:center;gap:6px;background:var(--red);color:#fff;font-size:12px;font-weight:700;letter-spacing:2px;border-radius:999px;padding:8px 18px;animation:twinkle 2.4s ease-in-out infinite}
+.p10 .big{font-size:28px;font-weight:900;letter-spacing:1px;line-height:1.6;color:var(--ink);animation:fadeUp .8s ease both}
+.end-logo{width:110px;height:110px;border-radius:28px;background:#fff;display:grid;place-items:center;font-weight:900;color:var(--red);font-size:15px;text-align:center;line-height:1.4;letter-spacing:2px;box-shadow:0 10px 26px rgba(230,0,18,.12);animation:sway 4s ease-in-out infinite}
+.end-tag{display:inline-block;background:var(--red-soft);color:var(--red);border-radius:999px;padding:7px 18px;font-weight:700;font-size:16px}
+.end-img{width:150px;height:150px;border-radius:24px;object-fit:cover;box-shadow:0 12px 28px rgba(230,0,18,.18);animation:floatY 4.5s ease-in-out infinite}
+.end-quote{font-size:15px;font-weight:700;color:var(--ink2);letter-spacing:1.5px;line-height:1.7;text-align:center;animation:fadeUp .8s ease .25s both}
+.end-acts{margin-top:6px;display:flex;justify-content:center}
+.end-acts .btn{animation:pulse 2.2s ease-in-out infinite}
+
+/* 底部 */
+.statusbar{position:absolute;left:50%;transform:translateX(-50%);bottom:18px;z-index:36;font-size:12px;font-weight:700;color:var(--ink2);
+  background:#fff;border:1px solid var(--red-soft);border-radius:999px;padding:10px 20px;display:flex;gap:8px;align-items:center}
+.statusbar b{color:var(--red)}
+.say{position:absolute;left:24px;right:24px;bottom:88px;z-index:37;background:var(--red);color:#fff;font-size:12.5px;
+  letter-spacing:1px;padding:12px 16px;border-radius:16px;text-align:center;opacity:0;transition:.3s;pointer-events:none}
+.say.show{opacity:1}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="deck" id="deck">
+
+    <!-- P0 封面 -->
+    <section class="page p0">
+      <div class="art"></div>
+      <div class="head">
+        <div class="badge">✦ 娃哈哈 AD 钙奶 · 酸甜互动站</div>
+        <h1>这口酸甜<br>陪你长大</h1>
+        <p>每一口，都是熟悉的小开心</p>
+      </div>
+      <div class="foot">
+        <button class="btn solid" data-go="1">开瓶启程</button>
+        <small>点「开瓶启程」，一站一站尝酸甜</small>
+      </div>
+    </section>
+
+    <!-- P1 产品档案 -->
+    <section class="page p1">
+      <div class="top"><span class="brand"><span class="dot"></span>娃哈哈 · AD 钙奶</span><span class="no">NO.02</span></div>
+      <div class="eyebrow">酸甜小档案</div>
+      <h2 class="h2">这瓶小开心里有什么</h2>
+      <div class="deck-list">
+        <div class="card pc"><div class="ic">🥛</div><div><h3>维 A + 维 D</h3><p>以牛奶为基础，辅以维生素 A、D，帮助钙质更好吸收。</p></div><span class="tick">✓</span></div>
+        <div class="card pc"><div class="ic">🦴</div><div><h3>好吸收钙质</h3><p>顺口不腻，是从小喝到大的经典口感。</p></div><span class="tick">✓</span></div>
+        <div class="card pc"><div class="ic">🍓</div><div><h3>经典酸甜</h3><p>一口清新的酸，回味柔和的甜，像成长本身。</p></div><span class="tick">✓</span></div>
+      </div>
+      <div class="picsnap"></div>
+      <div class="p-next"><button class="btn solid" data-go="2">走进酸甜回忆</button></div>
+    </section>
+
+    <!-- P2 长卷 -->
+    <section class="page p2">
+      <div class="rail" id="rail">
+        <div class="slide"><div class="ph" style="background-image:url(assets/scene1.jpg);background-position:center center"></div><div class="grad"></div>
+          <div class="cap"><div class="no">SCENE 01</div><h3>课间小卖部</h3><p>下课铃一响，攥着零花钱冲过货架，玻璃瓶碰撞的脆响。</p></div>
+          <div class="stamp" data-stamp="feng">打卡</div></div>
+        <div class="slide"><div class="ph" style="background-image:url(assets/scene2.jpg);background-position:center center"></div><div class="grad"></div>
+          <div class="cap"><div class="no">SCENE 02</div><h3>放学的夏天</h3><p>冰过的一瓶握在手里，和慢悠悠的夕阳一起走回家。</p></div>
+          <div class="stamp" data-stamp="feng">打卡</div></div>
+        <div class="slide"><div class="ph" style="background-image:url(assets/scene3.jpg);background-position:center center"></div><div class="grad"></div>
+          <div class="cap"><div class="no">SCENE 03</div><h3>分一瓶给朋友</h3><p>你一口我一口，分着喝的午后，比平时更甜一点。</p></div>
+          <div class="stamp" data-stamp="feng">打卡</div></div>
+        <div class="slide"><div class="ph" style="background-image:url(assets/scene4.jpg);background-position:center center"></div><div class="grad"></div>
+          <div class="cap"><div class="no">SCENE 04</div><h3>长大后再拿起</h3><p>在货架前再次拿下它，熟悉的酸甜，一秒回到小时候。</p></div>
+          <div class="stamp" data-stamp="feng">打卡</div></div>
+      </div>
+      <button class="rail-nav" id="rlPrev">‹</button>
+      <button class="rail-nav" id="rlNext">›</button>
+      <div class="dots" id="dots"><i></i><i></i><i></i><i></i></div>
+      <div class="hint">横滑翻看 · 点「打卡」收集能量章</div>
+      <button class="btn solid p2-next" data-go="3">继续 ›</button>
+    </section>
+
+    <!-- P3 问答 -->
+    <section class="page p3">
+      <div class="top"><span class="brand"><span class="dot"></span>娃哈哈 · AD 钙奶</span><span class="no">NO.04</span></div>
+      <div class="eyebrow">酸甜小问答</div>
+      <h2 class="h2">你有多懂这瓶？</h2>
+      <div class="qbox">
+        <div class="qno" id="qno">第 1 / 3 题</div>
+        <h3 id="qt"></h3>
+        <div id="opts"></div>
+      </div>
+      <div class="qa-foot">
+        <div class="seals" id="seals"><span>壹</span><span>贰</span><span>叁</span></div>
+        <div class="qa-tip" id="qtip">答对两可得能量章</div>
+      </div>
+    </section>
+
+    <!-- P4 拼图 -->
+    <section class="page p4">
+      <div class="top"><span class="brand"><span class="dot"></span>娃哈哈 · AD 钙奶</span><span class="no">NO.05</span></div>
+      <div class="head"><h2>酸甜拼图</h2><div class="score">已拼 <b id="score">0</b></div></div>
+      <div class="board" id="board"><div class="ghost"></div></div>
+      <div class="tray" id="tray"></div>
+      <p class="tip">横滑选片 · 拖到虚线格里，靠近自动吸附</p>
+    </section>
+
+    <!-- P5 翻卡 -->
+    <section class="page p5">
+      <div class="top"><span class="brand"><span class="dot"></span>娃哈哈 · AD 钙奶</span><span class="no">NO.06</span></div>
+      <div class="eyebrow">回忆翻卡</div>
+      <h2 class="h2">翻开童年小碎片</h2>
+      <div class="grid4" id="fcards">
+        <div class="fcard"><div class="inner"><div class="face front">✦</div><div class="face back"><span class="ficon">🍾</span><span class="ftext">碰瓶一声<br>夏天开场</span></div></div></div>
+        <div class="fcard"><div class="inner"><div class="face front">✦</div><div class="face back"><span class="ficon">🥤</span><span class="ftext">戳开铝箔<br>酸甜醒神</span></div></div></div>
+        <div class="fcard"><div class="inner"><div class="face front">✦</div><div class="face back"><span class="ficon">👭</span><span class="ftext">分你半瓶<br>快乐加倍</span></div></div></div>
+        <div class="fcard"><div class="inner"><div class="face front">✦</div><div class="face back"><span class="ficon">🏆</span><span class="ftext">考后奖励<br>格外香甜</span></div></div></div>
+      </div>
+      <div class="p-next"><button class="btn solid" id="fwdMem" data-go="6">再翻 4 张</button></div>
+    </section>
+
+    <!-- P7 人格测试 -->
+    <section class="page p7">
+      <div class="top"><span class="brand"><span class="dot"></span>娃哈哈 · AD 钙奶</span><span class="no">NO.07</span></div>
+      <div id="quizBox"></div>
+    </section>
+
+    <!-- P8 海报 -->
+    <section class="page p8">
+      <div class="top"><span class="brand"><span class="dot"></span>娃哈哈 · AD 钙奶</span><span class="no">NO.08</span></div>
+      <div class="poster">
+        <img src="assets/poster.jpg" alt="专属海报">
+        <div class="pinfo">
+          <span class="ptag" id="pTag">草莓酸甜派</span>
+          <div class="pval" id="pVal">酸甜值 0</div>
+          <div class="pslogan">懂你酸酸甜甜，陪你可可爱爱</div>
+        </div>
+      </div>
+      <div class="acts">
+        <button class="btn ghost" id="btnReTest">再测一次</button>
+        <button class="btn ghost" id="btnShare">保存 / 分享海报</button>
+        <button class="btn solid" data-go="8">去摇酸甜瓶</button>
+      </div>
+    </section>
+
+    <!-- P8 酸甜摇瓶（创意互动） -->
+    <section class="page pshake">
+      <div class="top"><span class="brand"><span class="dot"></span>娃哈哈 · AD 钙奶</span><span class="no">NO.09</span></div>
+      <div class="eyebrow">酸甜小互动</div>
+      <h2 class="h2">摇一摇 · 冒泡泡</h2>
+      <p class="h2sub">点一点小瓶子，摇出今天的酸甜运气</p>
+      <div class="shake-stage" id="shakeStage">
+        <div class="bubbles" id="bubbles"></div>
+        <div class="bottle" id="bottle"></div>
+      </div>
+      <div class="shake-tip" id="shakeTip">已摇 <b id="shakeCount">0</b> 次 · 酸甜值持续发酵中</div>
+      <div class="p-next"><button class="btn solid" data-go="9">前往集章册</button></div>
+    </section>
+
+    <!-- P9 集章册 -->
+    <section class="page p9">
+      <div class="top"><span class="brand"><span class="dot"></span>娃哈哈 · AD 钙奶</span><span class="no">NO.10</span></div>
+      <h2 class="h2" style="text-align:center">酸甜能量集章册</h2>
+      <div class="grid2" id="grid">
+        <div class="cell" data-c="1"><div><b>开心章</b><small>长卷打卡</small></div></div>
+        <div class="cell" data-c="4"><div><b>回忆章</b><small>翻开四张回忆卡</small></div></div>
+        <div class="cell" data-c="3"><div><b>拼图章</b><small>九块拼回完整</small></div></div>
+        <div class="cell" data-c="2"><div><b>问答章</b><small>答对两题以上</small></div></div>
+      </div>
+      <div class="progress"><div class="pbar" id="pbar"></div></div>
+      <div class="pct" id="pct">酸甜值 0 / 100</div>
+      <div id="note">还差 4 枚：长卷打卡、答对两题、拼图完成、翻开回忆卡</div>
+      <div class="acts">
+        <button class="btn solid" id="btnPass" disabled>领取小开心通行证</button>
+        <button class="btn ghost" data-go="0">再玩一次</button>
+      </div>
+    </section>
+
+    <!-- P10 尾页 -->
+    <section class="page p10">
+      <div class="end-bg"></div>
+      <div class="top"><span class="brand"><span class="dot"></span>娃哈哈 · AD 钙奶</span><span class="no">NO.11</span></div>
+      <div class="end-wrap">
+        <div class="end-badge">✦ 酸甜值 100% · 旅程圆满 ✦</div>
+        <div class="end-logo">娃哈哈<br>AD 钙奶</div>
+        <div class="end-tag" id="endTag">草莓酸甜派</div>
+        <div class="big">懂你酸酸甜甜<br>陪你可可爱爱</div>
+        <img class="end-img" src="assets/poster.jpg" alt="酸甜小主角">
+        <p class="end-quote">一口酸甜长大，一生被温柔陪伴</p>
+        <div class="end-acts">
+          <button class="btn solid" data-go="0">回到封面</button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <div class="say" id="say"></div>
+  <div class="statusbar" id="statusbar"><span>酸甜值</span><b id="scoreTotal">0</b><span>/100</span></div>
+  <button class="back" id="backBtn">‹</button>
+  <div class="music">♪</div>
+</div>
+
+<script>
+/* ---------- 单层跟手翻页 ---------- */
+const deck=document.getElementById('deck');
+const pages=[...document.querySelectorAll('.page')];
+const app=document.getElementById('app');
+let idx=0, dragging=false, startY=0, startX=0, dy=0, locked=null, lastY=0, lastT=0, vel=0;
+const BLOCK_SWIPE=true;
+
+const CHAIN=[0,1,2,3,4,5,6,7,8,9,10];
+const CH_NAME={0:'封面',1:'产品档案',2:'酸甜长卷',3:'酸甜问答',4:'酸甜拼图',5:'回忆翻卡',6:'人格测试',7:'专属海报',8:'酸甜摇瓶',9:'集章册',10:'尾页'};
+const got={feng:0,qa:0,pz:0,mem:0};
+const DONE={ 2:()=>got.feng>0, 3:()=>got.qa>0, 4:()=>got.pz>0, 5:()=>got.mem>0 };
+function chainIdx(i){return CHAIN.indexOf(i);}
+function stepOk(ch){ const f=DONE[ch]; return f? !!f() : true; }
+function say(msg){ const s=document.getElementById('say'); s.textContent=msg; s.classList.add('show'); clearTimeout(s._t); s._t=setTimeout(()=>s.classList.remove('show'),1800); }
+function nav(target){
+  const ci=chainIdx(target);
+  if(ci<0){ go(target); return; }
+  if(ci<=idx){ go(target); return; }
+  for(let k=idx;k<ci;k++){
+    if(!stepOk(k)){ say('按顺序来：先完成「'+CH_NAME[k]+'」'); return; }
+  }
+  go(target);
+}
+const H=()=>app.clientHeight;
+let viewH=H();
+addEventListener('resize',()=>{viewH=H()});
+function setY(){}
+function go(i,ms){
+  idx=Math.max(0,Math.min(pages.length-1,i));
+  pages.forEach((p,k)=>p.classList.toggle('active',k===idx));
+  if(idx===9) paintGrid();
+  onPage();
+}
+window.go=go;
+pages[0].classList.add('active');
+
+function inRail(t){ return !!t.closest && t.closest('.rail,.rail2,.board,.tray'); }
+app.addEventListener('pointerdown',e=>{
+  if(BLOCK_SWIPE)return;
+  if(inRail(e.target))return;
+  if(e.target.closest('button,.opt,.stamp,.cell,.fcard'))return;
+  dragging=true;locked=null;startY=e.clientY;startX=e.clientX;dy=0;lastY=e.clientY;lastT=Date.now();vel=0;
+  deck.style.transition='none';
+});
+app.addEventListener('pointermove',e=>{
+  if(!dragging)return;
+  const dx=e.clientX-startX, y=e.clientY-startY;
+  if(locked===null&&(Math.abs(dx)>8||Math.abs(y)>8)) locked=Math.abs(y)>Math.abs(dx)?'v':'h';
+  if(locked==='h'){dragging=false;return;}
+  let d=y;
+  if((idx===0&&d>0)||(idx===pages.length-1&&d<0)) d*=0.34;
+  dy=d; const t=Date.now();
+  vel=(e.clientY-lastY)/Math.max(1,t-lastT)*1000; lastY=e.clientY; lastT=t;
+  setY(-idx*viewH+dy,0);
+});
+function endDrag(){
+  if(!dragging)return; dragging=false;
+  const th=viewH*0.16; let target=idx;
+  if(dy<-th||vel<-520) target=idx+1;
+  else if(dy>th||vel>520) target=idx-1;
+  go(target, Math.max(220,Math.min(520,520-Math.abs(vel)/4)));
+}
+app.addEventListener('pointerup',endDrag);
+app.addEventListener('pointercancel',endDrag);
+app.addEventListener('wheel',e=>{
+  if(BLOCK_SWIPE)return;
+  if(inRail(e.target))return;
+  if(Math.abs(e.deltaY)<18)return;
+  go(idx+(e.deltaY>0?1:-1),420);
+},{passive:true});
+document.querySelectorAll('[data-go]').forEach(el=>{ el.addEventListener('click',ev=>{ev.stopPropagation();nav(+el.dataset.go)}); });
+/* P1 档案卡片点选 */
+document.querySelectorAll('.deck-list .pc').forEach(card=>{
+  card.addEventListener('click',ev=>{
+    ev.stopPropagation();
+    const wasOn=card.classList.contains('on');
+    document.querySelectorAll('.deck-list .pc').forEach(c=>{c.classList.remove('on');c.classList.remove('bounce');});
+    if(!wasOn){
+      card.classList.add('on');
+      card.classList.add('bounce');
+      setTimeout(()=>card.classList.remove('bounce'),360);
+    }
+  });
+});
+document.getElementById('backBtn').onclick=()=>go(idx-1);
+
+/* 酸甜值（满分 100） */
+const MAXSCORE=100;
+let score=0;
+function addScore(n){ score=Math.min(MAXSCORE, score+n); document.getElementById('scoreTotal').textContent=score; }
+
+/* ---------- P2 长卷 ---------- */
+const rail=document.getElementById('rail'), dots=[...document.querySelectorAll('#dots i')];
+function syncDots(){ const n=Math.max(0,Math.min(dots.length-1,Math.round(rail.scrollLeft/rail.clientWidth))); dots.forEach((d,k)=>d.classList.toggle('on',k===n)); }
+rail.addEventListener('scroll',syncDots,{passive:true}); syncDots();
+function railStep(dir){ const w=rail.clientWidth||1; const n=Math.max(0,Math.min(dots.length-1,Math.round(rail.scrollLeft/w)+dir)); rail.scrollTo({left:n*w,behavior:'smooth'}); }
+document.getElementById('rlPrev').onclick=ev=>{ev.stopPropagation();railStep(-1)};
+document.getElementById('rlNext').onclick=ev=>{ev.stopPropagation();railStep(1)};
+dots.forEach((d,k)=>d.addEventListener('click',ev=>{ev.stopPropagation();rail.scrollTo({left:k*(rail.clientWidth||1),behavior:'smooth'})}));
+document.querySelectorAll('[data-stamp]').forEach(st=>{
+  st.addEventListener('click',ev=>{
+    ev.stopPropagation();
+    if(!st.classList.contains('done')){ st.classList.add('done'); st.textContent='已打卡'; }
+    if(!got.feng){ got.feng=1; addScore(25); say('开心章到手 · 酸甜值 +25'); }
+  });
+});
+
+/* ---------- P3 答题 ---------- */
+const QS=[
+  {q:'娃哈哈 AD 钙奶是以什么为基础？',o:['牛奶','矿泉水','果汁'],a:0},
+  {q:'它添加了哪两种维生素，帮助钙质吸收？',o:['维C + 维E','维A + 维D','B 族维生素'],a:1},
+  {q:'AD 钙奶的经典口感是？',o:['苦苦涩涩','咸咸鲜鲜','酸酸甜甜'],a:2}
+];
+let qi=0,qok=0,qLock=false;
+const qno=document.getElementById('qno'), qt=document.getElementById('qt'),
+      opts=document.getElementById('opts'), seals=[...document.querySelectorAll('#seals span')], qtip=document.getElementById('qtip');
+function renderQ(){
+  const it=QS[qi]; qLock=false;
+  qno.textContent='第 '+(qi+1)+' / 3 题';
+  qt.textContent=it.q; opts.innerHTML='';
+  it.o.forEach((t,i)=>{
+    const d=document.createElement('div'); d.className='opt';
+    d.innerHTML='<b>'+'ABCD'[i]+'</b><span>'+t+'</span>';
+    d.addEventListener('click',ev=>{
+      ev.stopPropagation(); if(qLock)return; qLock=true;
+      if(i===it.a){ d.classList.add('ok'); seals[qi].classList.add('got'); qok++; qtip.textContent=qok>=2?'问答章已到手':'再答对一题可得章'; }
+      else{ d.classList.add('no'); opts.children[it.a].classList.add('ok'); qtip.textContent='正确答案已标出'; }
+      setTimeout(nextQ,760);
+    });
+    opts.appendChild(d);
+  });
+}
+function nextQ(){
+  if(qi<QS.length-1){ qi++; renderQ(); return; }
+  got.qa = qok>=2?1:0;
+  if(got.qa) addScore(25);
+  go(4);
+}
+renderQ();
+
+/* ---------- P4 拼图 ---------- */
+const board=document.getElementById('board'), trayEl=document.getElementById('tray'), scoreEl=document.getElementById('score');
+const CELL=104, TOL=84;
+const slots=[];
+for(let r=0;r<3;r++)for(let c=0;c<3;c++){
+  const s=document.createElement('div'); s.className='slot'; s.style.left=(c*CELL)+'px'; s.style.top=(r*CELL)+'px';
+  board.appendChild(s); slots.push(s);
+}
+let placed=0;
+function hitSlot(x,y){
+  const br=board.getBoundingClientRect();
+  const c=Math.round((x-br.left-CELL/2)/CELL), r=Math.round((y-br.top-CELL/2)/CELL);
+  if(c<0||c>2||r<0||r>2)return -1;
+  return r*3+c;
+}
+function buildPuzzle(){
+  board.querySelectorAll('.pc2').forEach(e=>e.remove());
+  trayEl.innerHTML=''; placed=0; scoreEl.textContent='0';
+  const nums=[0,1,2,3,4,5,6,7,8].sort(()=>Math.random()-.5);
+  nums.forEach(n=>{
+    const pc=document.createElement('div'); pc.className='pc2';
+    pc.style.backgroundPosition='-'+((n%3)*CELL)+'px -'+(Math.floor(n/3)*CELL)+'px';
+    pc.dataset.n=n;
+    let sx=0,sy=0,ox=0,oy=0,moving=false,hot=-1;
+    pc.addEventListener('pointerdown',e=>{
+      e.stopPropagation(); if(pc.dataset.done)return; e.preventDefault(); moving=true;
+      const r=pc.getBoundingClientRect(); sx=e.clientX; sy=e.clientY; ox=r.left; oy=r.top;
+      pc.classList.add('pick'); pc.style.position='fixed'; pc.style.zIndex=99;
+      pc.style.left=r.left+'px'; pc.style.top=r.top+'px'; pc.setPointerCapture(e.pointerId);
+    });
+    pc.addEventListener('pointermove',e=>{
+      if(!moving)return; e.stopPropagation();
+      const nx=ox+e.clientX-sx, ny=oy+e.clientY-sy;
+      pc.style.left=nx+'px'; pc.style.top=ny+'px';
+      const hs=hitSlot(nx+CELL/2, ny+CELL/2);
+      if(hs!==hot){ if(hot>=0)slots[hot].classList.remove('hot'); hot=hs; if(hot>=0)slots[hot].classList.add('hot'); }
+    });
+    pc.addEventListener('pointerup',e=>{
+      if(!moving)return; moving=false; e.stopPropagation();
+      pc.classList.remove('pick'); if(hot>=0)slots[hot].classList.remove('hot');
+      const n0=+pc.dataset.n;
+      const cx=parseFloat(pc.style.left)+CELL/2, cy=parseFloat(pc.style.top)+CELL/2;
+      const br=board.getBoundingClientRect();
+      const tx=br.left+(n0%3)*CELL+CELL/2, ty=br.top+Math.floor(n0/3)*CELL+CELL/2;
+      const dist=Math.hypot(cx-tx,cy-ty); const freeslot=hot===n0;
+      if(dist<TOL||freeslot){
+        pc.style.position='absolute'; pc.style.left=((n0%3)*CELL)+'px'; pc.style.top=(Math.floor(n0/3)*CELL)+'px';
+        pc.classList.add('done'); pc.dataset.done='1'; board.appendChild(pc);
+        placed++; scoreEl.textContent=String(placed*11);
+        if(placed===9) winPuzzle();
+      }else{ pc.style.position=''; pc.style.zIndex=''; pc.style.left=''; pc.style.top=''; }
+    });
+    trayEl.appendChild(pc);
+  });
+}
+function winPuzzle(){
+  got.pz=1; addScore(25);
+  say('拼图完成 · 拼图章到手');
+  setTimeout(()=>go(5),520);
+}
+buildPuzzle();
+
+/* ---------- P5 翻卡 ---------- */
+let fFlipped=0;
+const fwdMem=document.getElementById('fwdMem');
+document.querySelectorAll('.fcard').forEach(c=>{
+  c.addEventListener('click',ev=>{
+    ev.stopPropagation();
+    if(!c.classList.contains('on')){ c.classList.add('on'); fFlipped++; }
+    if(fFlipped>=4){ fwdMem.textContent='去测酸甜人格'; }
+    else{ fwdMem.textContent='再翻 '+(4-fFlipped)+' 张'; }
+    if(!got.mem && fFlipped>=4){ got.mem=1; addScore(25); say('回忆章到手 · 酸甜值 +25'); }
+  });
+});
+
+/* ---------- P8 酸甜摇瓶 ---------- */
+const bottle=document.getElementById('bottle'), bubbles=document.getElementById('bubbles'),
+      shakeCountEl=document.getElementById('shakeCount'), shakeTip=document.getElementById('shakeTip');
+let shakeN=0;
+const BUB=['✨','🍓','💧','⭐','🫧'];
+bottle.addEventListener('click',()=>{
+  shakeN++; shakeCountEl.textContent=shakeN;
+  bottle.classList.remove('shake'); void bottle.offsetWidth; bottle.classList.add('shake');
+  for(let k=0;k<3;k++){
+    const b=document.createElement('span'); b.className='bub';
+    b.textContent=BUB[Math.floor(Math.random()*BUB.length)];
+    b.style.left=(30+Math.random()*40)+'%';
+    b.style.animationDelay=(k*0.12)+'s';
+    bubbles.appendChild(b);
+    setTimeout(()=>b.remove(),1200);
+  }
+  shakeTip.textContent = shakeN>=3 ? '运气满满，可以去集章册啦' : ('已摇 '+shakeN+' 次 · 酸甜值持续发酵中');
+});
+
+/* ---------- P7 人格测试 ---------- */
+const quiz=[
+  {q:'周末更想怎么过？',a:['约朋友出门逛吃','宅家追剧喝东西'],w:['草莓','原味']},
+  {q:'心情低落时，你更想？',a:['吃点甜的就好','来一点清爽解脱'],w:['草莓','柠檬']},
+  {q:'朋友突然约你，你通常？',a:['立刻收拾赴约','先看当天状态'],w:['草莓','原味']}
+];
+let qi2=0, qs={草莓:0,柠檬:0,原味:0};
+let personality='草莓酸甜派';
+const quizBox=document.getElementById('quizBox');
+function renderQuiz(){
+  if(qi2>=quiz.length){
+    const max=Object.keys(qs).sort((a,b)=>qs[b]-qs[a])[0];
+    const map={草莓:'草莓酸甜派',柠檬:'柠檬清爽派',原味:'原味温柔派'};
+    personality=map[max]; fillPoster(); go(7); return;
+  }
+  const it=quiz[qi2];
+  quizBox.innerHTML=`
+    <div class="eyebrow">TEST ${qi2+1} / 3</div>
+    <h2 class="h2">你是哪种酸甜人格</h2>
+    <div class="qbox"><h3>${it.q}</h3><div id="qopts" class="opts"></div></div>`;
+  const box=document.getElementById('qopts');
+  it.a.forEach((t,i)=>{ const d=document.createElement('div'); d.className='opt'; d.dataset.i=i; d.innerHTML='<b>'+'AB'[i]+'</b><span>'+t+'</span>'; box.appendChild(d); });
+  box.querySelectorAll('.opt').forEach(o=>o.onclick=()=>{ qs[it.w[+o.dataset.i]]++; qi2++; renderQuiz(); });
+}
+
+/* ---------- P8 海报 ---------- */
+function fillPoster(){
+  document.getElementById('pTag').textContent=personality;
+  document.getElementById('pVal').textContent='酸甜值 '+score+' / 100';
+}
+document.getElementById('btnReTest').onclick=()=>{ qi2=0; qs={草莓:0,柠檬:0,原味:0}; renderQuiz(); };
+document.getElementById('btnShare').onclick=()=>alert('长按海报即可保存到相册；分享按钮可唤起微信 / 朋友圈（上线后接入分享接口）。');
+
+/* ---------- P9 集章册 ---------- */
+const cells=[...document.querySelectorAll('#grid .cell')];
+const NEED={1:'长卷打卡',2:'答对两题',3:'拼图完成',4:'翻开回忆卡'};
+const MAP={1:'feng',2:'qa',3:'pz',4:'mem'};
+function paintGrid(){
+  cells.forEach(c=>c.classList.toggle('got', !!got[MAP[+c.dataset.c]]));
+  const miss=cells.filter(c=>!c.classList.contains('got')).map(c=>NEED[+c.dataset.c]);
+  const full=miss.length===0 && score>=MAXSCORE;
+  document.getElementById('pbar').style.width=score+'%';
+  document.getElementById('pct').textContent='酸甜值 '+score+' / 100';
+  document.getElementById('note').textContent = full ? '酸甜值已攒满 100% · 这瓶小开心为你而留'
+    : miss.length>0 ? ('还差 '+miss.length+' 枚：'+miss.join('、'))
+    : '四章已齐 · 再把酸甜值攒到 100';
+  document.getElementById('btnPass').disabled = !full;
+}
+document.getElementById('btnPass').onclick=()=>{ if(got.feng&&got.qa&&got.pz&&got.mem&&score>=MAXSCORE){ say('通行证已领取 · 酸甜之旅圆满'); go(10); } else { say('酸甜值攒满 100% 才能开启结束页'); } };
+
+function onPage(){ if(idx===6) renderQuiz(); if(idx===10){ document.getElementById('endTag').textContent=personality; } }
+</script>
+</body>
+</html>
